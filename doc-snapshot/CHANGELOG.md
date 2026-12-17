@@ -2,6 +2,11 @@
 
 What each `drift.mjs --sync` took into the snapshot (newest first).
 
+## 2026-12-17 (generative-ui/a2ui)
+
+- Reviewed 2026-12-17: the docs renamed "LangGraph" to "LangChain" (prose and the "Not available yet" banner links); no step or code changed, so the harness is unchanged and each page keeps its status.
+- generative-ui/a2ui: LOW prose (+1 / -1)
+
 ## 2026-12-11 (webmcp)
 
 - webmcp: HIGH code, structure (+152 / -75)
