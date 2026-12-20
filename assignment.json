@@ -262,12 +262,12 @@
    "child": true,
    "docPath": "generative-ui/a2ui",
    "reachable": "sidebar",
-   "status": "❌",
+   "status": "✅",
    "findings": [
     6
    ],
    "notes": [
-    "Issue: catalog: productCatalog is never defined (nor dynamicString, AcmeBadge, PanelComponent), so A2UI stays off."
+    "Team doc (2026-12-20): ✅ Working (was ❌)."
    ],
    "probed": false,
    "links": []
