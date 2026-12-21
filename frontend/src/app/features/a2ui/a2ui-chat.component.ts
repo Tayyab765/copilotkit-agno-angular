@@ -1,11 +1,9 @@
 /**
- * A2UI demo. The page's provider snippet passes `a2ui: { catalog: productCatalog, recovery }`, but
- * `productCatalog` is never defined, and the catalog snippets around it use identifiers the page
- * never defines either (`dynamicString`, `AcmeBadge`, `PanelComponent`, every import). Those files
- * are kept verbatim in frontend/doc-verbatim/a2ui/ (outside src/, so `ng serve` keeps building) and
- * type-checked during the take. HARNESS: this chat runs on the app-root provider, which has the
- * page's `recovery` options and no catalog (the one the page never gives), with the runtime's
- * `a2ui: {}` (frontend/server.ts).
+ * A2UI demo. HARNESS: this chat runs under the page's provider (./app.config.ts, applied at the app
+ * root by src/main.ts) with the page's `fixedDefinitions` (./a2ui-definitions.ts) and the runtime's `a2ui: {}`
+ * (frontend/server.ts). The page never defines `productCatalog`; ./product-catalog.ts is the ADDED one.
+ * The snippets exactly as published, including the optional web components one (`AcmeBadge` and
+ * `PanelComponent` are never defined), are in frontend/doc-verbatim/a2ui/.
  * https://docs.copilotkit.ai/angular/agno/generative-ui/a2ui
  */
 import { Component } from '@angular/core';

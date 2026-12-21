@@ -19,10 +19,9 @@ import { routes } from './app.routes';
  * The `HttpAgent` binding that reaches the agent server's AG-UI endpoint lives
  * server-side in frontend/server.ts.
  *
- * `a2ui.recovery` and `openGenerativeUI.sandboxFunctions` are the A2UI and
- * generative-UI guide options. No `a2ui.catalog` is set yet — supplying one is
- * what actually registers the render_a2ui renderer, so A2UI stays inert until
- * a catalog is added (FINDINGS.md #6).
+ * `a2ui.recovery` is the A2UI guide's option. The A2UI page's full provider (with
+ * its catalog, features/a2ui/app.config.ts) is applied by main.ts on its demo URL only, so
+ * the other pages' agents get no A2UI catalog in their context.
  */
 export const appConfig: ApplicationConfig = {
   providers: [

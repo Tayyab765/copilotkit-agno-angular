@@ -6,11 +6,6 @@ Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.85.0 (`@copilotkit/c
 
 ## Dev blockers (seen with `ng serve` and normal use of the page)
 
-### [A2UI](https://docs.copilotkit.ai/angular/agno/generative-ui/a2ui)
-**#6 The catalog the page requires is never defined.**
-- **Doc:** "A catalog is required: without one, A2UI stays off even when the runtime enables it", with `catalog: productCatalog,` in `provideCopilotKit`; the catalog snippets also use `dynamicString`, `AcmeBadge` and `PanelComponent`, none of them defined or imported.
-- **Result:** the verbatim files don't type-check (`Cannot find name 'productCatalog'`; `npx tsc -p doc-verbatim/a2ui/tsconfig.json` from `frontend/`), and `ng serve` type-checks. Without a catalog the runtime's `a2ui: {}` does nothing on the page: `[CopilotKit] The runtime enables A2UI, but no a2ui.catalog is configured, so A2UI stays off.` and the agent answers in text.
-
 ### [Open Generative UI](https://docs.copilotkit.ai/angular/agno/generative-ui/open-generative-ui)
 **#8 Only the frontend provider is shown; nothing lets the agent produce sandboxed UI.**
 - **Doc:** the whole page is one `app.config.ts`: `provideCopilotKit({ runtimeUrl: "/api/copilotkit", openGenerativeUI: { sandboxFunctions: [setDashboardFilter] } })`, then "Generated code runs in a sandboxed iframe without same-origin access."
@@ -31,6 +26,7 @@ Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.85.0 (`@copilotkit/c
 
 ## Minor notes
 
+- #6 A2UI: the page says a catalog is required, but `productCatalog` is never defined; `fixedDefinitions` uses an undefined `dynamicString` and has no imports, and no Angular component is shown for any of its entries. The page's `import { z } from "zod"` fails under `ng serve` when the app has Zod 4 (`TS2740: Type 'ZodObject<...>' is missing the following properties ... _cached, _getCached, _parse`), because `A2UICatalogDefinitions` in `@copilotkit/angular` 0.7.0 is typed on Zod 3. In the optional web components snippet, `AcmeBadge` and `PanelComponent` are never defined. ADDED: `productCatalog` (`features/a2ui/product-catalog.ts`, the page's `fixedDefinitions` with one minimal component per entry), `dynamicString = DynamicStringSchema`, and `z` from the package's Zod 3 copy. With them the flight card renders.
 - #1 Quickstart: "Connect the selected agent backend" is only a callout ("Continue with the selected backend's Copilot Runtime guide"); no Agno agent, agent server or start command is shown for Angular, and the linked Copilot Runtime guide has only a Next.js route. The harness uses the Agno quickstart's `main.py` (`Agent` + `AgentOS(interfaces=[AGUI(agent=agent)])`) and a Node `createCopilotNodeListener` runtime with an `HttpAgent` to `/agui`.
 - Quickstart: `HttpAgent` comes from `@ag-ui/client`, which the install step never adds; AgentOS also needs `python-multipart`, which no install step adds.
 - Frontend Tools, Human-in-the-loop, WebMCP: an Agno agent needs a `db` on the `Agent` for frontend tools ("Frontend tool resume requires a database" without one); no Angular page says so. The harness agent has `db=SqliteDb(...)`.

@@ -3,17 +3,17 @@
  * sources). Shows the doc link, the demo link and the verbatim source files.
  */
 import { Component, inject } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 
 import { SourceCode } from '../components/ui';
 
 @Component({
   selector: 'app-doc-view',
-  imports: [RouterLink, SourceCode],
+  imports: [SourceCode],
   template: `
     <h1 class="mb-3 text-2xl font-bold">{{ data['title'] }}</h1>
     <div class="mb-6 flex gap-3 text-sm">
-      <a [routerLink]="data['demo']" class="rounded-md bg-[var(--accent)] px-3 py-1.5 text-white">Open demo ↗</a>
+      <a [href]="data['demo']" class="rounded-md bg-[var(--accent)] px-3 py-1.5 text-white">Open demo ↗</a>
       <a [href]="docHref" target="_blank" rel="noreferrer" class="rounded-md border px-3 py-1.5">Doc page ↗</a>
     </div>
     <div class="space-y-6">
