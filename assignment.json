@@ -320,14 +320,14 @@
    "child": true,
    "docPath": "shared-state",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "probed": false,
-   "links": [
-    {
-     "clip": "AGNO-angular-16-SharedState",
-     "loom": null
-    }
+   "status": "❌",
+   "findings": [
+    15
+   ],
+   "probed": true,
+   "links": [],
+   "notes": [
+    "Issue: the page says the agent answers \"high\" after Mark high priority; it can't see the priority. Probes 2026-12-23: 0 of 2 pass; CI take 2026-12-17 failed too. Clip AGNO-angular-16-SharedState removed."
    ]
   },
   {

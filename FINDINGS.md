@@ -11,6 +11,12 @@ Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.85.0 (`@copilotkit/c
 - **Doc:** the whole page is one `app.config.ts`: `provideCopilotKit({ runtimeUrl: "/api/copilotkit", openGenerativeUI: { sandboxFunctions: [setDashboardFilter] } })`, then "Generated code runs in a sandboxed iframe without same-origin access."
 - **Result:** the runtime step is missing. The Agno React page has it ("Turning on Open Generative UI takes one flag in the runtime", then "Set `openGenerativeUI` on your `CopilotRuntime`", which adds `OpenGenerativeUIMiddleware` to the agents); the Angular page never mentions it. Following the Angular page alone, the runtime never gives the agent a way to generate sandboxed UI, so the main feature can't work.
 
+### [Shared State](https://docs.copilotkit.ai/angular/agno/shared-state)
+**#15 The agent never sees state written with `agent.setState`, and no Agno code shows how it would.**
+- **Doc:** "Click **Mark high priority**, then ask the agent for the current priority. It answers "high"." The page shows only the Angular side (`WorkspaceComponent`, `agent.setState({ ...current, priority })`); no Agno agent code reads the state.
+- **Result:** the workspace shows `Priority: high`, but asked "What is the priority set to right now?" the agent answers "I’m not sure which priority you mean. What item, task, or system are you asking about?" Probed 2026-12-23, 2 of 2 runs failed, no console or network errors (`@copilotkit/angular` 0.7.0, `@copilotkit/runtime` 1.93.1, `@ag-ui/client` 1.0.7, `agno` 3.3.5). The CI take of 2026-12-17 failed too ("The priority is set to normal.").
+- **Cause:** Agno's AGUI interface keeps the client state as `session_state`, which reaches the model only with `add_session_state_to_context=True` on the `Agent` (default `False`). The page never mentions it.
+
 ### [Sub-agents](https://docs.copilotkit.ai/angular/agno/multi-agent/subagents)
 **#13 The Angular delegation log is a class fragment; the only full frontend on the page is React.**
 - **Doc:** "Read the selected agent's state through `injectAgentStore`, derive the delegations with `computed`, and register one typed renderer for each sub-agent tool", then a fragment of a Showcase class: `readDelegations(this.agentStore().state())`, `registerRenderToolCall(subAgentRendererConfig(name))`, `private registerSubAgent(name: SubAgentName)`, `if (this.feature === "subagents")`. The Code tab has the Agno agent (`subagents.py` with the supervisor `agent`, and a showcase `agent_server.py`), but its frontend files are `page.tsx`, `delegation-log.tsx` and a Next.js `route.ts`.
@@ -34,7 +40,6 @@ Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.85.0 (`@copilotkit/c
 - Prebuilt Components, Headless Threads: `agentId="support"` is used without saying it must be registered in the runtime.
 - Voice: the "Voice backend setup" link opens the generic /voice page, whose backend is a Next.js route only; `@copilotkit/voice` has no install step.
 - Threads Drawer, Headless Threads: the pages never say the thread list needs a CopilotKit Intelligence runtime or where its key goes; `selectedThreadId` is never defined.
-- Shared State: the page shows only the Angular side; an Agno agent keeps the client state as `session_state`, and nothing on the page puts it in the model's context.
 - Frontend Tools: no imports; `BackgroundToolArgs` and `resolveGradient` are never defined.
 - Components as Tools: no imports and no host component; the card has no styles.
 - Tool Call Rendering: the weather tool fetches `/api/weather`, which the page leaves to the reader.
