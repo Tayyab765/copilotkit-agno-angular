@@ -4,17 +4,17 @@
  "repo": "agno-angular",
  "docBase": "https://docs.copilotkit.ai/angular/agno/",
  "versions": {
-  "@copilotkit/angular": "0.6.0",
-  "@copilotkit/runtime": "1.85.0",
-  "@copilotkit/core": "1.85.0",
-  "@ag-ui/client": "1.0.4",
-  "@angular/core": "22.1.4",
-  "agno": "3.2.0",
-  "ag-ui-protocol": "1.0.0"
+  "@copilotkit/angular": "0.7.0",
+  "@copilotkit/runtime": "1.93.2",
+  "@copilotkit/core": "1.93.2",
+  "@ag-ui/client": "1.0.9",
+  "@angular/core": "22.3.4",
+  "agno": "3.3.6",
+  "ag-ui-protocol": "1.0.1"
  },
  "testedContext": {
-  "os": "Microsoft Windows 11 Pro",
-  "packageManager": "npm 11 (Node 26.7.0)"
+  "os": "Microsoft Windows 11 Home Single Language",
+  "packageManager": "npm 12.2.0 (Node 24.21.0)"
  },
  "pages": [
   {
@@ -142,14 +142,17 @@
    "child": true,
    "docPath": "custom-look-and-feel/headless-ui",
    "reachable": "sidebar",
-   "status": "❌",
-   "findings": [
-    14
+   "status": "✅",
+   "findings": [],
+   "probed": true,
+   "links": [
+    {
+     "clip": "AGNO-angular-07-ClfHeadlessUi",
+     "loom": null
+    }
    ],
-   "probed": false,
-   "links": [],
    "notes": [
-    "Issue: runAgent({ agent }) fails ng serve compile (TS2739 AbstractAgent), angular and core ship different ag-ui versions."
+    "The TS2739 compile error is gone with today's packages (one `@ag-ui/client` 1.0.5 from the doc's install line). Probes 2026-12-29: 2/2. Was ❌: now working."
    ]
   },
   {
@@ -241,18 +244,15 @@
    "child": true,
    "docPath": "generative-ui/tool-rendering",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [
-    "Note: the weather tool fetches /api/weather, which the page leaves to the reader."
+   "status": "❌",
+   "findings": [
+    16
    ],
-   "probed": false,
-   "links": [
-    {
-     "clip": "AGNO-angular-12-GenUiToolRendering",
-     "loom": null
-    }
-   ]
+   "notes": [
+    "Issue: the card shows the app's index.html instead of weather; /api/weather is never provided (2/2 probes, 2026-12-29). Was ✅: new break."
+   ],
+   "probed": true,
+   "links": []
   },
   {
    "id": "a2ui",
@@ -281,18 +281,15 @@
    "child": true,
    "docPath": "generative-ui/mcp-apps",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [
-    "Note: the page assumes your own MCP server and runtime mcpApps config; none is given."
+   "status": "❌",
+   "findings": [
+    17
    ],
-   "probed": false,
-   "links": [
-    {
-     "clip": "AGNO-angular-14-McpApps",
-     "loom": null
-    }
-   ]
+   "notes": [
+    "Issue: only provideMCPApps() is shown; no MCP server or runtime mcpApps setup, so no app renders (2/2 probes, 2026-12-29). Was ✅: new break."
+   ],
+   "probed": true,
+   "links": []
   },
   {
    "id": "open-generative-ui",
@@ -309,7 +306,7 @@
    "notes": [
     "Issue: only the frontend provider is shown; no runtime or agent step lets the agent emit sandboxed UI."
    ],
-   "probed": false,
+   "probed": true,
    "links": []
   },
   {
@@ -327,7 +324,7 @@
    "probed": true,
    "links": [],
    "notes": [
-    "Issue: the page says the agent answers \"high\" after Mark high priority; it can't see the priority. Probes 2026-12-23: 0 of 2 pass; CI take 2026-12-17 failed too. Clip AGNO-angular-16-SharedState removed."
+    "Issue: the page says the agent answers \"high\" after Mark high priority; it can't see the priority (2/2 probes, 2026-12-23 and 2026-12-29)."
    ]
   },
   {
@@ -403,7 +400,7 @@
    "notes": [
     "Issue: the Angular delegation log is a fragment (readDelegations, subAgentRendererConfig undefined); the Code tab frontend is React only."
    ],
-   "probed": false,
+   "probed": true,
    "links": []
   },
   {
